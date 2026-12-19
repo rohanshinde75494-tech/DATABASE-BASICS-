@@ -14,6 +14,7 @@ public class retriveUSINGprepstat {
         {
             System.out.println(e.getMessage());
         }
+        // ------------------------RETRIEVE USING PREPARED STATEMENT--------------------------
         // try{
         //     Connection conn=DriverManager.getConnection(url,username,password);
         //     String query ="SELECT * FROM newstudent WHERE id=?";
@@ -34,20 +35,45 @@ public class retriveUSINGprepstat {
         // {
         //     System.out.println(e.getMessage());
         // }
+        // --------------------------UPDATE USING PREPARED STATEMENT----------------------------------
+        // try{
+        //    Connection conn=DriverManager.getConnection(url,username,password);
+        //    String query="UPDATE newstudent SET marks=? WHERE id=?";
+        //    PreparedStatement ps=conn.prepareStatement(query);
+        //    ps.setDouble(1,90.2);
+        //    ps.setDouble(2,4);
+        //    int ra=ps.executeUpdate();
+        //    if(ra>0)
+        //    {
+        //     System.out.println("Data Updated !");
+        //    }
+        //    else{
+        //     System.out.println("Data not Updated!");
+        //    }
+
+
+        // }catch(Exception e)
+        // {
+        //     System.out.println(e.getMessage());
+        // }
+        // -------------------------------DELETE ROW USING PREPARED STATEMENT-------------
         try{
-           Connection conn=DriverManager.getConnection(url,username,password);
-           String query="UPDATE newstudent SET marks=? WHERE id=?";
-           PreparedStatement ps=conn.prepareStatement(query);
-           ps.setDouble(1,90.2);
-           ps.setDouble(2,4);
-           int ra=ps.executeUpdate();
-           if(ra>0)
-           {
-            System.out.println("Data Updated !");
-           }
-           else{
-            System.out.println("Data not Updated!");
-           }
+             Connection conn=DriverManager.getConnection(url,username,password);
+             String query="DELETE FROM newstudent WHERE id=?";
+             PreparedStatement ps=conn.prepareStatement(query);
+             ps.setInt(1,4);
+             int ra=ps.executeUpdate();
+             if(ra>0)
+             {
+                System.out.println("Row deleted");
+
+             }
+             else{
+                System.out.println("Row not deleted!");
+             }
+
+
+
 
 
         }catch(Exception e)
