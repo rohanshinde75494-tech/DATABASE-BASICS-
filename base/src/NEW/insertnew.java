@@ -22,7 +22,7 @@ public class insertnew {
             int ra =stat.executeUpdate(query);
             if(ra>0)
             {
-                System.out.println("Roes inserted successfullly");
+                System.out.println("Rows inserted successfullly");
             }
             else{
                 System.out.println("Rows are not inserted");
