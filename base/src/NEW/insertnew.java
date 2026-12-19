@@ -18,7 +18,18 @@ public class insertnew {
         try{
             Connection conn=DriverManager.getConnection(url,username,password);
             Statement stat =conn.createStatement();
-            String query =String.format("INSERT INTO newst(name,age,id) ")
+            String query =String.format("INSERT INTO newstudent(name,age,marks) VALUES('%s',%o,%f) ","rahul",24,80.4 );
+            int ra =stat.executeUpdate(query);
+            if(ra>0)
+            {
+                System.out.println("Roes inserted successfullly");
+            }
+            else{
+                System.out.println("Rows are not inserted");
+            }
+        }catch(Exception e)
+        {
+            System.out.println(e.getMessage());
         }
     }
 }
