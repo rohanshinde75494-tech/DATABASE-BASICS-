@@ -31,6 +31,7 @@ public class revision {
 
 
         //     }
+        //}
 
       // ---------------------------------------->>DATA INSERTED<<---------------------------------------------
 
@@ -52,22 +53,41 @@ public class revision {
         //     }else{
         //         System.out.println("date not enterde !");
         //     }
+        //}
+
+
+         //------------------------------>> DELETE DATA <<--------------------------------------
+
+        // try{
+        //     Connection conn=DriverManager.getConnection(url,username,password);
+        //     String query=" DELETE FROM newstudent WHERE id=?";
+        //     PreparedStatement ps=conn.prepareStatement(query);
+        //     ps.setInt(1,7);
+        //     int ra=ps.executeUpdate();
+        //     if(ra>0){
+        //         System.out.println("Date deleted Successfully !");
+
+        //     }else{
+        //         System.out.println("Data not deleted !");
+        //     }
+        //  }
 
 
         try{
             Connection conn=DriverManager.getConnection(url,username,password);
-            String query=" DELETE FROM newstudent WHERE id=?";
+            String query="UPDATE newstudent SET marks=? WHERE id=?";
             PreparedStatement ps=conn.prepareStatement(query);
-            ps.setInt(1,7);
+            ps.setDouble(1,99.2);
+            ps.setInt(2,5);
             int ra=ps.executeUpdate();
             if(ra>0){
-                System.out.println("Date deleted Successfully !");
-
+                System.out.println("Data updated Successfully ! ");
             }else{
-                System.out.println("Data not deleted !");
+                System.out.println("Data not updated !");
             }
 
-        }catch(Exception e)
+        }
+        catch(Exception e)
         {
             System.out.println(e.getMessage());
         }
