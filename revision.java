@@ -1,8 +1,13 @@
 import java.sql.*;
+
+import com.mysql.cj.x.protobuf.MysqlxPrepare.Prepare;
 public class revision {
     private static final String url="jdbc:mysql://localhost:3306/newst";
     private static final String username="root";
     private static final String password="Rohan2096";
+    /**
+     * @param args
+     */
     public static void main(String[] args) {
         try{
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -26,22 +31,40 @@ public class revision {
 
 
         //     }
-        try{
 
-            Connection conn=DriverManager.getConnection(url ,username,password);
-            String query="INSERT INTO newstudent(name,age,marks) VALUES(?,?,?)";
-            PreparedStatement ps=conn.prepareStatement(query);
+      // ---------------------------------------->>DATA INSERTED<<---------------------------------------------
+
+
+        // try{
+
+        //     Connection conn=DriverManager.getConnection(url ,username,password);
+        //     String query="INSERT INTO newstudent(name,age,marks) VALUES(?,?,?)";
+        //     PreparedStatement ps=conn.prepareStatement(query);
           
             
-                ps.setString(1,"kamal");
-                ps.setInt(2,30);
-                ps.setDouble(3,80.3);
-                  int ra=ps.executeUpdate();
+        //         ps.setString(1,"kamal");
+        //         ps.setInt(2,30);
+        //         ps.setDouble(3,80.3);
+        //           int ra=ps.executeUpdate();
+        //     if(ra>0){
+        //         System.out.println("data entered successfully !");
+
+        //     }else{
+        //         System.out.println("date not enterde !");
+        //     }
+
+
+        try{
+            Connection conn=DriverManager.getConnection(url,username,password);
+            String query=" DELETE FROM newstudent WHERE id=?";
+            PreparedStatement ps=conn.prepareStatement(query);
+            ps.setInt(1,7);
+            int ra=ps.executeUpdate();
             if(ra>0){
-                System.out.println("data entered successfully !");
+                System.out.println("Date deleted Successfully !");
 
             }else{
-                System.out.println("date not enterde !");
+                System.out.println("Data not deleted !");
             }
 
         }catch(Exception e)
