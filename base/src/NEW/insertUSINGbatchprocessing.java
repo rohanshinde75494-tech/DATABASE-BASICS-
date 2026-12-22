@@ -17,7 +17,7 @@ public class insertUSINGbatchprocessing {
         try{
             Scanner sc=new Scanner(System.in);
                 Connection conn=DriverManager.getConnection(url,username,password);
-                String query="INSERT INTO newstudent(name,age,marks) VALUES(?,?,?)";
+                String query="INSERT INTO newstudent(name,age,marks) VALUES(? ,? ,? )";
                 PreparedStatement ps= conn.prepareStatement(query);
                 while(true)
                 {
@@ -32,13 +32,14 @@ public class insertUSINGbatchprocessing {
                      ps.setString(1,name);
                      ps.setInt(2,age);
                      ps.setDouble(3,marks);
-                     ps.addBatch(query);
+                     ps.addBatch();
 
                      if(choice.toUpperCase().equals("N"))
                      {
                         break;
                      }
                 }
+                int arr[]=ps.executeBatch();
 
 
 

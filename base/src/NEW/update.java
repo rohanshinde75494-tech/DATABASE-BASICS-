@@ -17,7 +17,7 @@ public class update {
         try{
             Connection conn=DriverManager.getConnection(url,username,password);
             Statement stat =conn.createStatement();
-            String query =String.format("UPDATE newstudent SET name='%s',age=%o WHERE id=%o","mohan",27,3);
+            String query =String.format("UPDATE newstudent SET name='%s' WHERE id=%o","vishal",6);
             int ra=stat.executeUpdate(query);
             if(ra>0)
             {
