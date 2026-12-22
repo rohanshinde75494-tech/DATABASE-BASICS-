@@ -9,23 +9,40 @@ public class revision {
         }catch(Exception e){
             System.out.println(e.getMessage());
         }
+        //--------------------------->>RETRIEVE DATA<<---------------------------------------------------
+        // try{
+        //     Connection conn=DriverManager.getConnection(url,username,password);   
+        //     String query="SELECT * FROM newstudent ";
+        //     PreparedStatement ps=conn.prepareStatement(query);
+        //     ResultSet rs=ps.executeQuery();
+        //     while(rs.next())
+        //     {
+        //         String name=rs.getString("name");
+        //         System.out.println(name);
+        //         int age =rs.getInt("age");
+        //         System.out.println(age);
+        //         double marks=rs.getDouble("marks");
+        //         System.out.println(marks);
+
+
+        //     }
         try{
-            Connection conn=DriverManager.getConnection(url,username,password);   
-            String query="SELECT * FROM newstudent ";
+
+            Connection conn=DriverManager.getConnection(url ,username,password);
+            String query="INSERT INTO newstudent(name,age,marks) VALUES(?,?,?)";
             PreparedStatement ps=conn.prepareStatement(query);
-            ResultSet rs=ps.executeQuery();
-            while(rs.next())
-            {
-                String name=rs.getString("name");
-                System.out.println(name);
-                int age =rs.getInt("age");
-                System.out.println(age);
-                double marks=rs.getDouble("marks");
-                System.out.println(marks);
+          
+            
+                ps.setString(1,"kamal");
+                ps.setInt(2,30);
+                ps.setDouble(3,80.3);
+                  int ra=ps.executeUpdate();
+            if(ra>0){
+                System.out.println("data entered successfully !");
 
-
+            }else{
+                System.out.println("date not enterde !");
             }
-
 
         }catch(Exception e)
         {
